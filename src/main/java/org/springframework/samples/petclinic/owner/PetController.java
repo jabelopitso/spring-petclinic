@@ -19,6 +19,7 @@ import java.time.LocalDate;
 import java.util.Collection;
 import java.util.Objects;
 import java.util.Optional;
+import java.time.ZoneId;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -111,7 +112,7 @@ class PetController {
 			result.rejectValue("name", "duplicate", "already exists");
 		}
 
-		LocalDate currentDate = LocalDate.now();
+		LocalDate currentDate = LocalDate.now(ZoneId.of("UTC"));
 		if (pet.getBirthDate() != null && pet.getBirthDate().isAfter(currentDate)) {
 			result.rejectValue("birthDate", "typeMismatch.birthDate");
 		}
