@@ -16,10 +16,9 @@
 package org.springframework.samples.petclinic.owner;
 
 import java.time.LocalDate;
-
+import java.time.ZoneId;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.samples.petclinic.model.BaseEntity;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -43,10 +42,10 @@ public class Visit extends BaseEntity {
 	private String description;
 
 	/**
-	 * Creates a new instance of Visit for tomorrow
+	 * Creates a new instance of Visit for today (UTC)
 	 */
 	public Visit() {
-		this.date = LocalDate.now().plusDays(1);
+		this.date = LocalDate.now(ZoneId.of("UTC")); // ✅ assign to field, not the type
 	}
 
 	public LocalDate getDate() {
